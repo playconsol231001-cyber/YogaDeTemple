@@ -16,25 +16,41 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="YogaDe_Temple" textAlignment="center" lineBreakMode="middleTruncation" baselineAdjustment="alignBaselines" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="GJd-Yh-RWb">
-                                <rect key="frame" x="0.0" y="202" width="375" height="43"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="36"/>
-                                <nil key="highlightedColor"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="splashGlow">
+                                <color key="backgroundColor" red="0.105882" green="0.019608" blue="0.313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="SplashLogo" translatesAutoresizingMaskIntoConstraints="NO" id="splashLogo"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="YOGA DE TEMPLE" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="splashTitle">
+                                <fontDescription key="fontDescription" type="system" weight="light" pointSize="28"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </label>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Powered by React Native" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="MN2-I3-ftu">
-                                <rect key="frame" x="0.0" y="626" width="375" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="highlightedColor"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Find Your Inner Peace" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="splashTagline">
+                                <fontDescription key="fontDescription" type="italicSystem" pointSize="17"/>
+                                <color key="textColor" red="0.682353" green="0.635294" blue="0.760784" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="WELLNESS • BALANCE • HARMONY" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="splashFooter">
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <color key="textColor" red="0.501961" green="0.439216" blue="0.639216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             </label>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <color key="backgroundColor" red="0.039216" green="0.007843" blue="0.141176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="Bcu-3y-fUS" firstAttribute="bottom" secondItem="MN2-I3-ftu" secondAttribute="bottom" constant="20" id="OZV-Vh-mqD"/>
-                            <constraint firstItem="Bcu-3y-fUS" firstAttribute="centerX" secondItem="GJd-Yh-RWb" secondAttribute="centerX" id="Q3B-4B-g5h"/>
-                            <constraint firstItem="MN2-I3-ftu" firstAttribute="centerX" secondItem="Bcu-3y-fUS" secondAttribute="centerX" id="akx-eg-2ui"/>
-                            <constraint firstItem="MN2-I3-ftu" firstAttribute="leading" secondItem="Bcu-3y-fUS" secondAttribute="leading" id="i1E-0Y-4RG"/>
-                            <constraint firstItem="GJd-Yh-RWb" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="bottom" multiplier="1/3" constant="1" id="moa-c2-u7t"/>
-                            <constraint firstItem="GJd-Yh-RWb" firstAttribute="leading" secondItem="Bcu-3y-fUS" secondAttribute="leading" symbolic="YES" id="x7j-FC-K8j"/>
+                            <constraint firstItem="splashGlow" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="glowX"/>
+                            <constraint firstItem="splashGlow" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" constant="20" id="glowY"/>
+                            <constraint firstItem="splashGlow" firstAttribute="width" constant="215" id="glowW"/>
+                            <constraint firstItem="splashGlow" firstAttribute="height" constant="215" id="glowH"/>
+                            <constraint firstItem="splashLogo" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="logoX"/>
+                            <constraint firstItem="splashLogo" firstAttribute="centerY" secondItem="splashGlow" secondAttribute="centerY" constant="-20" id="logoY"/>
+                            <constraint firstItem="splashLogo" firstAttribute="width" constant="210" id="logoW"/>
+                            <constraint firstItem="splashLogo" firstAttribute="height" constant="270" id="logoH"/>
+                            <constraint firstItem="splashTitle" firstAttribute="top" secondItem="splashGlow" secondAttribute="bottom" constant="-2" id="titleTop"/>
+                            <constraint firstItem="splashTitle" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="titleX"/>
+                            <constraint firstItem="splashTagline" firstAttribute="top" secondItem="splashTitle" secondAttribute="bottom" constant="38" id="tagTop"/>
+                            <constraint firstItem="splashTagline" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="tagX"/>
+                            <constraint firstItem="splashFooter" firstAttribute="bottom" secondItem="Bcu-3y-fUS" secondAttribute="bottom" constant="-20" id="footerBottom"/>
+                            <constraint firstItem="splashFooter" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="footerX"/>
+                            <constraint firstItem="splashFooter" firstAttribute="leading" secondItem="Bcu-3y-fUS" secondAttribute="leading" constant="20" id="footerLead"/>
+                            <constraint firstItem="splashFooter" firstAttribute="trailing" secondItem="Bcu-3y-fUS" secondAttribute="trailing" constant="-20" id="footerTrail"/>
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="Bcu-3y-fUS"/>
                     </view>
