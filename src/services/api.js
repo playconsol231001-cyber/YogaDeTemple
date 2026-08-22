@@ -27,7 +27,13 @@ export const api = {
   getUser: token => request('/api/auth/getuser', {headers: {Authorization: `Bearer ${token}`}}),
   updateUser: (token, body) => {
     const form = new FormData();
-    Object.entries(body).forEach(([key, value]) => form.append(key, Array.isArray(value) ? JSON.stringify(value) : String(value)));
+    Object.entries(body).forEach(([key, value]) => {
+      if (value && typeof value === 'object' && value.uri) {
+        form.append(key, value);
+      } else {
+        form.append(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
+      }
+    });
     return request('/api/auth/updateuser', {method: 'POST', headers: {Authorization: `Bearer ${token}`}, body: form});
   },
   saveHealthIntake: (token, body) => request('/api/health-intake/save', {method: 'POST', headers: {Authorization: `Bearer ${token}`}, body: JSON.stringify(body)}),

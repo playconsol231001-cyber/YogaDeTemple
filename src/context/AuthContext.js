@@ -46,8 +46,42 @@ export function AuthProvider({children}) {
 
   const saveHealthIntake = async body => {
     setBusy(true); setError('');
-    try { await api.saveHealthIntake(session.token, body); setSession(current => ({...current, healthIntakeCompleted: true})); }
-    catch (e) { setError(e.message); } finally { setBusy(false); }
+    try {
+      await api.saveHealthIntake(session.token, body);
+      const profileResponse = await api.getUser(session.token);
+      let profile = profileResponse.data || session.profile;
+      try {
+        const healthResponse = await api.getHealthIntake(session.token);
+        if (healthResponse.data) {
+          profile = {...profile, health_intake_form: {...(profile.health_intake_form || {}), ...healthResponse.data}};
+        }
+      } catch (_) {}
+      setSession(current => ({...current, profile, healthIntakeCompleted: true}));
+      return profile;
+    } catch (e) { setError(e.message); throw e; } finally { setBusy(false); }
+  };
+
+  const refreshProfile = async () => {
+    if (!session?.token) return null;
+    const profileResponse = await api.getUser(session.token);
+    let profile = profileResponse.data || {};
+    try {
+      const healthResponse = await api.getHealthIntake(session.token);
+      if (healthResponse.data) {
+        profile = {
+          ...profile,
+          health_intake_form: {...(profile.health_intake_form || {}), ...healthResponse.data},
+        };
+      }
+    } catch (_) {
+      // Health intake may not exist yet for new users.
+    }
+    setSession(current => ({
+      ...current,
+      profile,
+      healthIntakeCompleted: Boolean(profile.health_intake_form?.is_completed),
+    }));
+    return profile;
   };
 
   const logout = async () => {
@@ -55,7 +89,7 @@ export function AuthProvider({children}) {
     await AsyncStorage.removeItem(TOKEN_KEY);
     setSession(null); setOnboardingStep(null);
   };
-  const value = {session, onboardingStep, busy, error, restoring, login, signup, saveOnboarding, saveHealthIntake, logout, skipHealthIntake: () => setSession(current => ({...current, healthIntakeCompleted: true}))};
+  const value = {session, onboardingStep, busy, error, restoring, login, signup, saveOnboarding, saveHealthIntake, refreshProfile, logout, skipHealthIntake: () => setSession(current => ({...current, healthIntakeCompleted: true}))};
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
