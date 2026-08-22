@@ -1,5 +1,6 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {ActivityIndicator, Alert, RefreshControl, ScrollView, Text, View, useWindowDimensions} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
 import {launchImageLibrary} from 'react-native-image-picker';
 import {useAuth} from '../../context/AuthContext';
 import {api} from '../../services/api';
@@ -15,7 +16,7 @@ const C = {
   muted: '#AAA2C2',
 };
 
-export default function ProfileScreen({navigate}) {
+export default function ProfileScreen({navigation}) {
   const {session, refreshProfile, logout} = useAuth();
   const {width} = useWindowDimensions();
   const [loading, setLoading] = useState(true);
@@ -23,41 +24,35 @@ export default function ProfileScreen({navigate}) {
   const [error, setError] = useState('');
   const [profile, setProfile] = useState(session?.profile || {});
 
-  useEffect(() => {
-    let active = true;
-
-    (async () => {
-      setLoading(true);
-      setError('');
-      try {
-        const updated = await refreshProfile();
-        if (active && updated) setProfile(updated);
-      } catch (e) {
-        if (active) {
-          setError(e.message || 'Could not load profile data.');
-          setProfile(session?.profile || {});
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
-
-    return () => {
-      active = false;
-    };
-  }, [session?.token]);
-
-  const onRefresh = async () => {
-    setRefreshing(true);
+  const loadProfile = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     setError('');
     try {
       const updated = await refreshProfile();
       if (updated) setProfile(updated);
+      else if (session?.profile) setProfile(session.profile);
     } catch (e) {
       setError(e.message || 'Could not load profile data.');
+      if (session?.profile) setProfile(session.profile);
     } finally {
-      setRefreshing(false);
+      if (!silent) setLoading(false);
     }
+  }, [refreshProfile, session?.profile]);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadProfile(true);
+    }, [loadProfile]),
+  );
+
+  useEffect(() => {
+    if (session?.profile) setProfile(session.profile);
+  }, [session?.profile]);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await loadProfile(true);
+    setRefreshing(false);
   };
 
   const handleEditPhoto = () => {
@@ -84,13 +79,8 @@ export default function ProfileScreen({navigate}) {
     });
   };
 
-  const handleEditProfile = () => {
-    if (navigate) navigate('health-intake-edit');
-  };
-
-  const handleEditForm = () => {
-    if (navigate) navigate('health-intake-edit');
-  };
+  const handleEditProfile = () => navigation?.navigate('ProfileRefine');
+  const handleEditForm = () => navigation?.navigate('HealthIntakeEdit');
 
   const handleExitSession = () => {
     Alert.alert('Exit Session', 'Are you sure you want to log out?', [

@@ -58,6 +58,15 @@ export default function ProfileWaiverScreen({profile, onEditForm, onExitSession}
           </View>
         </View>
 
+        {health.parent_guardian_signature ? (
+          <View style={s.signatureBlock}>
+            <Text style={s.fieldLabel}>PARENT / GUARDIAN SIGNATURE</Text>
+            <View style={s.signatureField}>
+              <Text style={s.signatureValue}>{health.parent_guardian_signature}</Text>
+            </View>
+          </View>
+        ) : null}
+
         <Pressable accessibilityRole="button" accessibilityLabel="Edit health intake form" onPress={onEditForm} style={s.editFormBtn}>
           <Icon name="pencil-outline" size={18} color={C.purple} />
           <Text style={s.editFormText}>Edit Form</Text>

@@ -56,7 +56,7 @@ export default function ProfileLocationHealthScreen({profile}) {
   const details = profile?.user_details || {};
   const health = profile?.health_intake_form || {};
   const isCompleted = Boolean(health.is_completed);
-  const submittedDate = formatDate(health.submitted_at || health.created_at || health.updated_at);
+  const submittedDate = formatDate(health.waiver_agreed_at || health.updated_at || health.created_at);
 
   return (
     <View style={[s.wrap, {paddingHorizontal: pad}]}>

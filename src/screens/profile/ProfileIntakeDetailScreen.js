@@ -1,6 +1,7 @@
 import React from 'react';
 import {Text, View, useWindowDimensions} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {MEDICAL_CONDITIONS, isTruthy} from '../healthIntake/constants';
 
 const C = {
   text: '#FFFFFF',
@@ -15,17 +16,6 @@ const C = {
   chipActive: '#1F4D35',
   chipBorder: '#4A3570',
 };
-
-const MEDICAL_CONDITIONS = [
-  {key: 'joint_muscle_bone_injuries', label: 'Joint/Muscle/Bone Injuries'},
-  {key: 'glaucoma_eye_issues', label: 'Glaucoma/Eye Issues'},
-  {key: 'recent_surgery', label: 'Recent Surgery'},
-  {key: 'dizziness_or_fainting', label: 'Dizziness/Fainting'},
-  {key: 'high_low_blood_pressure', label: 'High/Low Blood Pressure'},
-  {key: 'heart_conditions', label: 'Heart Conditions'},
-  {key: 'pregnancy_post_natal', label: 'Pregnancy/Post-natal'},
-  {key: 'back_neck_pain', label: 'Back/Neck Pain'},
-];
 
 function formatDate(value) {
   if (!value) return 'Not provided';
@@ -57,10 +47,6 @@ function ConditionChip({label, selected}) {
   );
 }
 
-function isTruthy(value) {
-  return value === true || value === 1 || value === '1' || value === 'true';
-}
-
 export default function ProfileIntakeDetailScreen({profile}) {
   const {width} = useWindowDimensions();
   const pad = Math.max(20, Math.min(32, Math.round(width * 0.06)));
@@ -69,6 +55,7 @@ export default function ProfileIntakeDetailScreen({profile}) {
   const contactName = health.emergency_contact_name || profile?.emergency_contacts?.[0]?.name;
   const contactNumber = health.emergency_contact_number || profile?.emergency_contacts?.[0]?.phone_number;
   const otherConditions = health.other_conditions || health.other_condition || health.other_medical_conditions;
+  const medications = health.current_medications;
 
   return (
     <View style={[s.wrap, {paddingHorizontal: pad}]}>
@@ -101,17 +88,19 @@ export default function ProfileIntakeDetailScreen({profile}) {
           </View>
           <View style={s.chipGrid}>
             {MEDICAL_CONDITIONS.map(item => (
-              <ConditionChip
-                key={item.key}
-                label={item.label}
-                selected={isTruthy(health[item.key])}
-              />
+              <ConditionChip key={item.key} label={item.label} selected={isTruthy(health[item.key])} />
             ))}
           </View>
           {otherConditions ? (
             <View style={s.otherBlock}>
               <Text style={s.fieldLabel}>OTHER CONDITIONS</Text>
               <Text style={s.fieldValue}>{otherConditions}</Text>
+            </View>
+          ) : null}
+          {medications ? (
+            <View style={s.otherBlock}>
+              <Text style={s.fieldLabel}>CURRENT MEDICATIONS</Text>
+              <Text style={s.fieldValue}>{medications}</Text>
             </View>
           ) : null}
         </View>
